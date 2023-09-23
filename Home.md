@@ -173,18 +173,17 @@ $\Large \Longrightarrow \frac {y}{h} - \frac{1 - y}{1 - h} = \frac {y - h}{h \cd
 <img width="480" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/bcea7363-e3ae-45bc-904c-c402d8561abd>
 
 
-$\qquad\qquad\ \Large {{((1+e^{-z})}^{-1})}'_{(1+e^{-z})} = - \frac {1}{(1+e^{-z})^2}$
+$\qquad\qquad\ \Large {{((1+e^{-z})}^{-1})}'_{(1+e^{-z})} = - \frac {1}{(1+e^{-z})^2};$
 
 $\qquad\qquad\$ <img width="420" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/f6dbb999-5d27-4136-8adc-835163ab84be>
-$\Large {(1+e^{-z})}'_z = (e^{-z})'_{(-z)} \cdot ({-z})'_z = - e^{-z}$
+
 
 $\Large \Longrightarrow - \frac {1}{(1+e^{-z})^2} \cdot (- e^{-z}) = \frac {e^{-z}}{(1+e^{-z})^2} = \frac{1}{1+e^{-z}} \cdot \frac{e^{-z}}{1+e^{-z}} = \frac{1}{1+e^{-z}} \cdot \frac{(1+e^{-z})-1}{1+e^{-z}} =$
-$\Large = \frac{1}{1+e^{-z}} \cdot \left( \frac{1+e^{-z}}{1+e^{-z}}-\frac{1}{1+e^{-z}} \right) = \frac{1}{1+e^{-z}} \cdot \left( 1-\frac{1}{1+e^{-z}} \right)$
+$\Large = \frac{1}{1+e^{-z}} \cdot \left( \frac{1+e^{-z}}{1+e^{-z}}-\frac{1}{1+e^{-z}} \right) = \frac{1}{1+e^{-z}} \cdot \left( 1-\frac{1}{1+e^{-z}} \right)$ <br><br>
 
-Вспоминаем, что $\Large h = 1 / (1 + e^{-z})$, окончательно для второго слагаемого получаем:
+Вспоминаем, что $\Large h = 1 / (1 + e^{-z})$. Окончательно для второго сомножителя получаем: <br>
 
-$\Large h \cdot (1-h)$
-
+$\Large h \cdot (1-h)$ <br><br>
 
 
 3. Считаем третий сомножитель $\Large \frac{\partial z}{\partial w}$
