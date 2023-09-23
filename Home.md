@@ -160,27 +160,33 @@ $\Large z(w)$ - линейная функция регрессора $\Large x$.
 
 
 
-1. Считаем $\Large \frac{\partial J}{\partial h}$
+1. Считаем $\Large {\frac{\partial J}{\partial h}}$
 
-Воспользуемся формулой $\Large  {(ln x)}^/'_x = \frac{1}{x}$
+Воспользуемся формулой $\Large  (ln x)'_x = \frac{1}{x}$
 
-$\Large x, y$ - константы. Поэтому $\Large {(y \cdot log(h) + (1-y) \cdot log(1-h))}^/'_h = = y \cdot {(log(h))}^/'_h + (1-y) \cdot {(log(1-h))}^/'_h \Longrightarrow$
+$\Large x, y$ - константы. Поэтому $\Large (y \cdot log(h) + (1-y) \cdot log(1-h))'_h = y \cdot (log(h))'_h + (1-y) \cdot (log(1-h))'_h \Longrightarrow$
 
-$\Large {(log(h))}^/'_h = \frac {1}{h}$
-$\Large {(log(1-h))}^/'_h = {(log(1-h))}^/'_{(1-h)} \cdot {(1-h)}^/'_{h} = \frac {1}{1-h} \cdot (-1) = - \frac {1}{1-h}$
+$\Large (log(h))'_h = \frac{1}{h}$
 
-$\Large \Longrightarrow \frac {y}{h} - \frac{1 - y}{1 - h} = \frac {y - h}{h \cdot (1 - h)}$$
+$\Large (log(1-h))'_h =$
+
+$\Large = (log(1-h))'_{(1-h)}$
+
+
+$\Large (log({1-h}))'_h = (log({1-h}))'_{(1-h)} \cdot (1-h)'_{h} = \frac{1}{1-h} \cdot (-1) = - \frac{1}{1-h}$
+
+$\Large \Longrightarrow \frac {y}{h} - \frac{1 - y}{1 - h} = \frac {y - h}{h \cdot (1 - h)}$
 
 
 
 2. Считаем $\Large \frac{\partial h}{\partial z}$
 
-$\Large {(\frac{1}{1+e^{-z}})}^/'_z = {{((1+e^{-z})}^{-1})}^/'_{(1+e^{-z})} \cdot {(1+e^{-z})}^/'_z \Longrightarrow$
+$\Large {(\frac{1}{1+e^{-z}})}'_z = {{((1+e^{-z})}^{-1})}'_{(1+e^{-z})} \cdot {(1+e^{-z})}'_z \Longrightarrow$
 
 
-$\Large {{((1+e^{-z})}^{-1})}^/'_{(1+e^{-z})} = - \frac {1}{(1+e^{-z})^2}$
+$\Large {{((1+e^{-z})}^{-1})}'_{(1+e^{-z})} = - \frac {1}{(1+e^{-z})^2}$
 
-$\Large {(1+e^{-z})}^/'_z = (e^{-z})^/'_{(-z)} \cdot ({-z})^/'_z = - e^{-z}$
+$\Large {(1+e^{-z})}'_z = (e^{-z})'_{(-z)} \cdot ({-z})'_z = - e^{-z}$
 
 $\Large \Longrightarrow - \frac {1}{(1+e^{-z})^2} \cdot (- e^{-z}) = \frac {e^{-z}}{(1+e^{-z})^2} = \frac{1}{1+e^{-z}} \cdot \frac{e^{-z}}{1+e^{-z}} = \frac{1}{1+e^{-z}} \cdot \frac{(1+e^{-z})-1}{1+e^{-z}} =$
 $\Large = \frac{1}{1+e^{-z}} \cdot \left( \frac{1+e^{-z}}{1+e^{-z}}-\frac{1}{1+e^{-z}} \right) = \frac{1}{1+e^{-z}} \cdot \left( 1-\frac{1}{1+e^{-z}} \right)$
