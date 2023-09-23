@@ -118,6 +118,16 @@ $\qquad\qquad\qquad \Large{p(X) = \frac{e^{\vec{w}^T\vec{x}}}{1+e^{\vec{w}^T\vec
 
  Для функции потерь использовать $\Large MSE$, как [это делалось в линейной регрессии](https://github.com/dbadeev/ft_linear_regression/wiki#:~:text=%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F%20%D0%BF%D0%BE%D1%82%D0%B5%D1%80%D1%8C%20%D1%81%D1%80%D0%B5%D0%B4%D0%BD%D0%B5%D0%B9,Squared%20Errors) не получится, т.к. сигмоида - нелинейная функция и, если ее поместить в $\Large MSE$, то на выходе получится _невыпуклая (non-convex)_ функция с неоднозначным минимумом.
 
+<img width="574" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/0237d155-a44e-4bf5-b654-abc20468467e>
+
+$\qquad\qquad\qquad\qquad\qquad$ _Сравнение выпуклой и невыпуклой функции_
+<br> <br> <br>
+
+Вместо $\Large MSE$ в качестве _функции потерь_ будет использоваться _функция логистической ошибки_, или _функция бинарной кросс-энтропии (log loss, binary cross-entropy loss)_. 
+
+<img width="574" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/f8fc1360-26fc-45a1-9117-a0b731ca6e30> <br> <br> <br>
+
+
 
 
 
