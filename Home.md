@@ -183,25 +183,22 @@ $\Large = \frac{1}{1+e^{-z}} \cdot \left( \frac{1+e^{-z}}{1+e^{-z}}-\frac{1}{1+e
 
 Вспоминаем, что $\Large h = 1 / (1 + e^{-z})$. Окончательно для второго сомножителя получаем: <br>
 
-$\Large h \cdot (1-h)$ <br><br>
+$\Large h \cdot (1-h)$ <br>
 
 3. Считаем третий сомножитель $\Large \frac{\partial z}{\partial w}$
 
-Поскольку $\Large z(w)$ - линейная функция регрессора $\Large x$, 
+Поскольку $\Large z(w)$ - линейная функция регрессора $\Large x$, $\Large \frac{\partial z}{\partial w} = x$
+<br><br><br>
+Перемножив найденные производные получим _градиент_ по каждому из признаков $\Large j$ для $\Large n$ наблюдений:
 
-$\Large \frac{\partial z}{\partial w} = x$
+$\qquad\qquad\ \Large \frac{\partial J}{\partial w} = (\frac{y-h}{h \cdot(1-h)}) \cdot (h \cdot (1-h)) \cdot x_j \cdot \frac{1}{n} = x_j \cdot (y-h) \cdot \frac{1}{n}$
+<br><br>
 
+Для нахождения _градиента_ (всех частных производных одновременно) перепишем формулу в векторной нотации:
 
-Перемножив найденные производные получим градиент по каждому из признаков $\Large j$ для $\Large n$ наблюдений:
+$\qquad\qquad\ \Large \nabla J = X^T(h(X)-y) \times \frac{1}{n}$ <br><br>
 
-$\Large \frac{\partial J}{\partial w} = (\frac{y-h}{h \cdot(1-h)}) \cdot (h \cdot (1-h)) \cdot x_j \cdot \frac{1}{n} = x_j \cdot (y-h) \cdot \frac{1}{n}$
-
-
-Для нахождения градиента (всех частных производных одновременно) перепишем формулу в векторной нотации:
-
-$\Large \nabla J = X^T(h(X)-y) \times \frac{1}{n}$
-
-Теперь можно переходить к Решению.
+Теперь можно переходить к _Решению_.
 
 
 
