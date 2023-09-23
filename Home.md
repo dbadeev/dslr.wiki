@@ -35,8 +35,8 @@ _Функция линейной регрессии_ задается форму
 $\qquad \qquad \qquad \Large{f(w,x) = w_0 + w_1 \cdot x_1 + w_2 \cdot x_2 + \  ... \ + w_k \cdot x_k \qquad\qquad\qquad\qquad\qquad (1)}$, <br><br>
 где $\Large w_j$  — параметры (коэффициенты) регрессии, $\Large x_j$ — _регрессоры_ (_факторы_ или _свойства_ модели), $\Large k$ — _количество факторов (свойств)_ модели. <br><br>
 
-Или, если считать _регрессор_ $\Large x_0$ константой и перенумеровать последовательность, можно записать: <br>
-$\qquad\qquad\qquad \Large f(w,x) = \sum \limits_{j=1}^{k} w_j \cdot x_j =  \vec w^T \cdot \vec x$, <br>
+Или, если считать _регрессор_ $\Large x_0$ константой и перенумеровать последовательность, можно записать: <br><br>
+$\qquad\qquad\qquad \Large f(w,x) = \sum \limits_{j=1}^{k} w_j \cdot x_j =  \vec w^T \cdot \vec x$, <br><br>
 где $\Large \vec x = (x_1, x_2, \ ... \ , x_k)^T$ — вектор-столбец _регрессоров_, 
  $\Large \vec w^T = {(w_1, w_2, \ ... \ , w_k)}$ — вектор _параметров (коэффициентов)_. <br><br>
 
@@ -127,6 +127,87 @@ $\qquad\qquad\qquad\qquad\qquad$ _Сравнение выпуклой и нев�
 
 <img width="574" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/f8fc1360-26fc-45a1-9117-a0b731ca6e30> <br> <br> <br>
 
+Наша модель $\Large p(X)$ может выдавать значения из диапазона $\Large{[0,1]}$, фактическое же значение будет одно из  $\Large{(0,1)}$. 
+Т.е., если истинное значение для эксперимента известно как $\Large 1$, то ошибка по результату нашей модели вычисляется по синей ветви. И, чем ближе выдаваемая моделью вероятность к единице, тем меньше ошибка. 
+Для истинного значения $\Large 0$ ошибка аналогично вычисляется по оранжевой ветви.
+
+$ f(x) = cases(
+  x^2 & x in U_1 &<=> abs(x) <= 1 \
+  x   & x in U_2 &<=> 1 < abs(x) <= 2 \
+  2   & colspan(align: center, "otherwise")$
+Таким образом, функцию потерь $\Large J(w)$ можно записать так:
+
+$\Large J(w) = \begin{cases} -log(p(x)) | y=1 \ -log(1-p(x)) | y=0 \end{cases}$
+
+Или, одной строкой:
+
+$\Large J(w) = -\frac{1}{n} \sum y \cdot log(p(x)) + (1-y) \cdot log(1-p(x))$, где $\Large n$ - число экспериментов.
+
+Наша цель - подобрать коэффициенты (параметры) $\Large w$ таким образом, чтобы функция потерь $\Large J(w) \rightarrow min$. 
+Как и для решения задачи линейной регрессии, для нахождения минимума, воспользуемся методом градиентного спуска (https://github.com/dbadeev/ft_linear_regression/wiki/Home/_edit#:~:text=%D0%9C%D0%B5%D1%82%D0%BE%D0%B4%20%D0%B3%D1%80%D0%B0%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%81%D0%BF%D1%83%D1%81%D0%BA%D0%B0).
+Т.е. зафиксировав некоторые начальные коэффициенты (параметры) $\Large w$, будем двигаться по функции потерь $\Large J(w)$ в направлении антиградиента (т.е. уменьшения функции) к минимуму, на каждом шаге изменяя новые коэффициенты (параметры) $\Large w$ на небольшие значения.
+Как было указано выше, мы гарантировали, что желанный минимум у функции потерь - единственный.
+
+Вычислим градиент (частные производные) функции потерь, используя формулу нахождения производной сложной функции.
+
+Запишем $\Large J(w)$ в следующем виде:
+
+$\Large J = y \cdot log(h) + (1-y) \cdot log(1-h)$, где
+$\Large h = 1 / (1 + e^{-z})$, 
+$\Large z(w)$ - линейная функция регрессора $\Large x$.
+
+Таким образом, мы ищем производную  $\Large \frac{\partial J}{\partial w} = \frac{\partial J}{\partial h} \cdot \frac{\partial h}{\partial z} \cdot \frac{\partial z}{\partial w}$
+
+
+
+1. Считаем $\Large \frac{\partial J}{\partial h}$
+
+Воспользуемся формулой $\Large  {(ln x)}^/'_x = \frac{1}{x}$
+
+$\Large x, y$ - константы. Поэтому $\Large {(y \cdot log(h) + (1-y) \cdot log(1-h))}^/'_h = = y \cdot {(log(h))}^/'_h + (1-y) \cdot {(log(1-h))}^/'_h \Longrightarrow$
+
+$\Large {(log(h))}^/'_h = \frac {1}{h}$
+$\Large {(log(1-h))}^/'_h = {(log(1-h))}^/'_{(1-h)} \cdot {(1-h)}^/'_{h} = \frac {1}{1-h} \cdot (-1) = - \frac {1}{1-h}$
+
+$\Large \Longrightarrow \frac {y}{h} - \frac{1 - y}{1 - h} = \frac {y - h}{h \cdot (1 - h)}$$
+
+
+
+2. Считаем $\Large \frac{\partial h}{\partial z}$
+
+$\Large {(\frac{1}{1+e^{-z}})}^/'_z = {{((1+e^{-z})}^{-1})}^/'_{(1+e^{-z})} \cdot {(1+e^{-z})}^/'_z \Longrightarrow$
+
+
+$\Large {{((1+e^{-z})}^{-1})}^/'_{(1+e^{-z})} = - \frac {1}{(1+e^{-z})^2}$
+
+$\Large {(1+e^{-z})}^/'_z = (e^{-z})^/'_{(-z)} \cdot ({-z})^/'_z = - e^{-z}$
+
+$\Large \Longrightarrow - \frac {1}{(1+e^{-z})^2} \cdot (- e^{-z}) = \frac {e^{-z}}{(1+e^{-z})^2} = \frac{1}{1+e^{-z}} \cdot \frac{e^{-z}}{1+e^{-z}} = \frac{1}{1+e^{-z}} \cdot \frac{(1+e^{-z})-1}{1+e^{-z}} =$
+$\Large = \frac{1}{1+e^{-z}} \cdot \left( \frac{1+e^{-z}}{1+e^{-z}}-\frac{1}{1+e^{-z}} \right) = \frac{1}{1+e^{-z}} \cdot \left( 1-\frac{1}{1+e^{-z}} \right)$
+
+Вспоминаем, что $\Large h = 1 / (1 + e^{-z})$, окончательно для второго слагаемого получаем:
+
+$\Large h \cdot (1-h)$
+
+
+
+3. Считаем $\Large \frac{\partial z}{\partial w}$
+
+Поскольку $\Large z(w)$ - линейная функция регрессора $\Large x$, 
+
+$\Large \frac{\partial z}{\partial w} = x$
+
+
+Перемножив найденные производные получим градиент по каждому из признаков $\Large j$ для $\Large n$ наблюдений:
+
+$\Large \frac{\partial J}{\partial w} = (\frac{y-h}{h \cdot(1-h)}) \cdot (h \cdot (1-h)) \cdot x_j \cdot \frac{1}{n} = x_j \cdot (y-h) \cdot \frac{1}{n}$
+
+
+Для нахождения градиента (всех частных производных одновременно) перепишем формулу в векторной нотации:
+
+$\Large \nabla J = X^T(h(X)-y) \times \frac{1}{n}$
+
+Теперь можно переходить к Решению.
 
 
 
