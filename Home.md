@@ -131,20 +131,17 @@ $\qquad\qquad\qquad\qquad\qquad$ _Сравнение выпуклой и нев�
 Т.е., если истинное значение для эксперимента известно как $\Large 1$, то ошибка по результату нашей модели вычисляется по синей ветви. И, чем ближе выдаваемая моделью вероятность к единице, тем меньше ошибка. 
 Для истинного значения $\Large 0$ ошибка аналогично вычисляется по оранжевой ветви.
 
-$ f(x) = cases(
-  x^2 & x in U_1 &<=> abs(x) <= 1 \
-  x   & x in U_2 &<=> 1 < abs(x) <= 2 \
-  2   & colspan(align: center, "otherwise")$
+
 Таким образом, функцию потерь $\Large J(w)$ можно записать так:
 
-$\Large J(w) = \begin{cases} -log(p(x)) | y=1 \ -log(1-p(x)) | y=0 \end{cases}$
+<img width="320" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/a6aeb0ec-6b84-40ac-9572-a63ac307569e>
 
 Или, одной строкой:
 
-$\Large J(w) = -\frac{1}{n} \sum y \cdot log(p(x)) + (1-y) \cdot log(1-p(x))$, где $\Large n$ - число экспериментов.
+$\Large J(w) = -\frac{1}{n} \sum y \cdot log(p(x)) + (1-y) \cdot log(1-p(x))$, где $\Large n$ - число экспериментов. <br><br>
 
 Наша цель - подобрать коэффициенты (параметры) $\Large w$ таким образом, чтобы функция потерь $\Large J(w) \rightarrow min$. 
-Как и для решения задачи линейной регрессии, для нахождения минимума, воспользуемся методом градиентного спуска (https://github.com/dbadeev/ft_linear_regression/wiki/Home/_edit#:~:text=%D0%9C%D0%B5%D1%82%D0%BE%D0%B4%20%D0%B3%D1%80%D0%B0%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%81%D0%BF%D1%83%D1%81%D0%BA%D0%B0).
+Как и для решения задачи линейной регрессии, для нахождения минимума, воспользуемся [методом градиентного спуска](https://github.com/dbadeev/ft_linear_regression/wiki/Home/_edit#:~:text=%D0%9C%D0%B5%D1%82%D0%BE%D0%B4%20%D0%B3%D1%80%D0%B0%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%81%D0%BF%D1%83%D1%81%D0%BA%D0%B0). <br>
 Т.е. зафиксировав некоторые начальные коэффициенты (параметры) $\Large w$, будем двигаться по функции потерь $\Large J(w)$ в направлении антиградиента (т.е. уменьшения функции) к минимуму, на каждом шаге изменяя новые коэффициенты (параметры) $\Large w$ на небольшие значения.
 Как было указано выше, мы гарантировали, что желанный минимум у функции потерь - единственный.
 
@@ -162,15 +159,16 @@ $\Large z(w)$ - линейная функция регрессора $\Large x$.
 
 1. Считаем $\Large {\frac{\partial J}{\partial h}}$
 
-Воспользуемся формулой $\Large  (ln x)'_x = \frac{1}{x}$
+Воспользуемся формулой $\Large  (ln (x))'_x = \frac{1}{x}$
 
 $\Large x, y$ - константы. Поэтому $\Large (y \cdot log(h) + (1-y) \cdot log(1-h))'_h = y \cdot (log(h))'_h + (1-y) \cdot (log(1-h))'_h \Longrightarrow$
 
-$\Large (log(h))'_h = \frac{1}{h}$
+$\Large (log(h))'_h = \frac{1}{h};$
+
 
 $\Large (log(1-h))'_h =$
 
-$\Large = (log(1-h))'_{(1-h)}$
+$\qquad\qquad\qquad\qquad\qquad \Large = (log(1-h))'_{(1-h)}$ $\cdot (1-h)'_{h}$
 
 
 $\Large (log({1-h}))'_h = (log({1-h}))'_{(1-h)} \cdot (1-h)'_{h} = \frac{1}{1-h} \cdot (-1) = - \frac{1}{1-h}$
