@@ -142,48 +142,40 @@ $\Large J(w) = -\frac{1}{n} \sum y \cdot log(p(x)) + (1-y) \cdot log(1-p(x))$, �
 
 Наша цель - подобрать коэффициенты (параметры) $\Large w$ таким образом, чтобы функция потерь $\Large J(w) \rightarrow min$. 
 Как и для решения задачи линейной регрессии, для нахождения минимума, воспользуемся [методом градиентного спуска](https://github.com/dbadeev/ft_linear_regression/wiki/Home/_edit#:~:text=%D0%9C%D0%B5%D1%82%D0%BE%D0%B4%20%D0%B3%D1%80%D0%B0%D0%B4%D0%B8%D0%B5%D0%BD%D1%82%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%81%D0%BF%D1%83%D1%81%D0%BA%D0%B0). <br>
-Т.е. зафиксировав некоторые начальные коэффициенты (параметры) $\Large w$, будем двигаться по функции потерь $\Large J(w)$ в направлении антиградиента (т.е. уменьшения функции) к минимуму, на каждом шаге изменяя новые коэффициенты (параметры) $\Large w$ на небольшие значения.
-Как было указано выше, мы гарантировали, что желанный минимум у функции потерь - единственный.
+Т.е. зафиксировав некоторые начальные коэффициенты (параметры) $\Large w$, будем двигаться по функции потерь $\Large J(w)$ в направлении антиградиента (т.е. уменьшения функции) к минимуму, на каждом шаге изменяя новые коэффициенты (параметры) $\Large w$ на небольшие значения. <br>
+Как было указано выше, ввиду _выпуклости_, мы гарантировали, что желанный минимум у _функции потерь_ - единственный.
 
-Вычислим градиент (частные производные) функции потерь, используя формулу нахождения производной сложной функции.
+Вычислим _градиент (частные производные) функции потерь_, используя формулу нахождения производной сложной функции.
 
 Запишем $\Large J(w)$ в следующем виде:
 
 $\Large J = y \cdot log(h) + (1-y) \cdot log(1-h)$, где
 $\Large h = 1 / (1 + e^{-z})$, 
-$\Large z(w)$ - линейная функция регрессора $\Large x$.
+$\Large z(w)$ - линейная функция регрессора $\Large x$. <br><br>
 
 Таким образом, мы ищем производную  $\Large \frac{\partial J}{\partial w} = \frac{\partial J}{\partial h} \cdot \frac{\partial h}{\partial z} \cdot \frac{\partial z}{\partial w}$
 
 
 
-1. Считаем $\Large {\frac{\partial J}{\partial h}}$
+1. Считаем первый сомножитель $\Large {\frac{\partial J}{\partial h}}$
 
 Воспользуемся формулой $\Large  (ln (x))'_x = \frac{1}{x}$
 
-$\Large x, y$ - константы. Поэтому $\Large (y \cdot log(h) + (1-y) \cdot log(1-h))'_h = y \cdot (log(h))'_h + (1-y) \cdot (log(1-h))'_h \Longrightarrow$
+$\Large x, y$ - константы. Поэтому <br><br> $\Large (y \cdot log(h) + (1-y) \cdot log(1-h))'_h = y \cdot (log(h))'_h + (1-y) \cdot (log(1-h))'_h \Longrightarrow$
 
-$\Large (log(h))'_h = \frac{1}{h};$
-
-
-$\Large (log(1-h))'_h =$
-
-$\qquad\qquad\qquad\qquad\qquad \Large = (log(1-h))'_{(1-h)}$ $\cdot (1-h)'_{h}$
-
-
-$\Large (log({1-h}))'_h = (log({1-h}))'_{(1-h)} \cdot (1-h)'_{h} = \frac{1}{1-h} \cdot (-1) = - \frac{1}{1-h}$
+$\qquad\qquad\$ <img width="574" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/8b5680cc-2191-4fea-875e-1d96480f5540>
 
 $\Large \Longrightarrow \frac {y}{h} - \frac{1 - y}{1 - h} = \frac {y - h}{h \cdot (1 - h)}$
 
 
 
-2. Считаем $\Large \frac{\partial h}{\partial z}$
+2. Считаем второй сомножитель $\Large \frac{\partial h}{\partial z}$
+<img width="480" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/bcea7363-e3ae-45bc-904c-c402d8561abd>
 
-$\Large {(\frac{1}{1+e^{-z}})}'_z = {{((1+e^{-z})}^{-1})}'_{(1+e^{-z})} \cdot {(1+e^{-z})}'_z \Longrightarrow$
 
+$\qquad\qquad\ \Large {{((1+e^{-z})}^{-1})}'_{(1+e^{-z})} = - \frac {1}{(1+e^{-z})^2}$
 
-$\Large {{((1+e^{-z})}^{-1})}'_{(1+e^{-z})} = - \frac {1}{(1+e^{-z})^2}$
-
+$\qquad\qquad\$ <img width="420" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/f6dbb999-5d27-4136-8adc-835163ab84be>
 $\Large {(1+e^{-z})}'_z = (e^{-z})'_{(-z)} \cdot ({-z})'_z = - e^{-z}$
 
 $\Large \Longrightarrow - \frac {1}{(1+e^{-z})^2} \cdot (- e^{-z}) = \frac {e^{-z}}{(1+e^{-z})^2} = \frac{1}{1+e^{-z}} \cdot \frac{e^{-z}}{1+e^{-z}} = \frac{1}{1+e^{-z}} \cdot \frac{(1+e^{-z})-1}{1+e^{-z}} =$
@@ -195,7 +187,7 @@ $\Large h \cdot (1-h)$
 
 
 
-3. Считаем $\Large \frac{\partial z}{\partial w}$
+3. Считаем третий сомножитель $\Large \frac{\partial z}{\partial w}$
 
 Поскольку $\Large z(w)$ - линейная функция регрессора $\Large x$, 
 
