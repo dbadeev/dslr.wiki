@@ -178,13 +178,12 @@ $\qquad\qquad\ \Large {{((1+e^{-z})}^{-1})}'_{(1+e^{-z})} = - \frac {1}{(1+e^{-z
 $\qquad\qquad\$ <img width="420" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/f6dbb999-5d27-4136-8adc-835163ab84be>
 
 
-$\Large \Longrightarrow - \frac {1}{(1+e^{-z})^2} \cdot (- e^{-z}) = \frac {e^{-z}}{(1+e^{-z})^2} = \frac{1}{1+e^{-z}} \cdot \frac{e^{-z}}{1+e^{-z}} = \frac{1}{1+e^{-z}} \cdot \frac{(1+e^{-z})-1}{1+e^{-z}} =$
+$\Large \Longrightarrow - \frac {1}{(1+e^{-z})^2} \cdot (- e^{-z}) = \frac {e^{-z}}{(1+e^{-z})^2} = \frac{1}{1+e^{-z}} \cdot \frac{e^{-z}}{1+e^{-z}} = \frac{1}{1+e^{-z}} \cdot \frac{(1+e^{-z})-1}{1+e^{-z}} =$ <br>
 $\Large = \frac{1}{1+e^{-z}} \cdot \left( \frac{1+e^{-z}}{1+e^{-z}}-\frac{1}{1+e^{-z}} \right) = \frac{1}{1+e^{-z}} \cdot \left( 1-\frac{1}{1+e^{-z}} \right)$ <br><br>
 
 Вспоминаем, что $\Large h = 1 / (1 + e^{-z})$. Окончательно для второго сомножителя получаем: <br>
 
 $\Large h \cdot (1-h)$ <br><br>
-
 
 3. Считаем третий сомножитель $\Large \frac{\partial z}{\partial w}$
 
