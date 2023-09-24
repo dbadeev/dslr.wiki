@@ -270,4 +270,4 @@ _Замечание_: Для больших данных используютс�
 ### Оценка результата
 Результат оценки качества модели представлен ниже:
 
-<img width="443" alt="image" src="https://github.com/dbadeev/dslr/assets/50623941/568fa5e7-55ed-404d-b829-ced0d18989f9">
+<img width="320" alt="image" src="https://github.com/dbadeev/dslr/assets/50623941/568fa5e7-55ed-404d-b829-ced0d18989f9">
