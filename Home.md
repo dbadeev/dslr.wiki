@@ -231,3 +231,6 @@ ___
 
 <img width="1357" alt="image" src="https://github.com/dbadeev/dslr/assets/50623941/b185e363-f203-47b9-b769-4838ae116b01"> <br>
 По диаграммам видно, что предыдущие выводы подтверждаются - как по предметам _Arithmancy_ и  _Care of Magical Creatures_ (диагональные рисунки), так и по предметам _Astronomy_ и _Defence Against the Dark Arts_, диаграммы для которых явно выделяются среди остальных попарных диаграмм. <br><br>
+
+### Построение модели
+Для построения модели в столбце _Best Hand_ значения меняются на числовые, исключаются столбцы, содержащие нечисловые данные (_First Name, Last Name, Birthday_). Также исключаются признанные неинформативными _Arithmancy, Care of Magical Creatures_ и _Astronomy_ (коллинеарный _Defence Against the Dark Arts_ остается в качестве значимого признака).
