@@ -47,7 +47,7 @@ $\qquad\qquad\qquad \Large{f(w,x) = w_0 + w_1x_{1} + w_2x_{2}\qquad\qquad\qquad\
 
 Прямая, определяемая уравнением $\Large{(2)}$, называется _линейным дискриминантом_, т.к.  она является линейной с точки зрения своей функции, и позволяет модели производить разделение, _дискриминацию_ точек на различные _классы_. <br>
 
-<img width="574" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/a025d299-954c-4d40-abb3-00d4400a8dbf)> <br>
+<img width="574" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/d24ffa72-2a0b-4abc-afbf-c21f7dff1ba9> <br>
 
 _**Важно:**_  $\Large{x_1}$ и $\Large{x_2}$ являются исходными переменными, а выходная переменная не является частью исходного пространства в отличие от метода линейной регрессии.
 
@@ -112,20 +112,20 @@ $\qquad\qquad\qquad \Large{p(X) = \frac{e^{\vec{w}^T\vec{x}}}{1+e^{\vec{w}^T\vec
 
 Получили выражение _вероятности_ наступления cобытия через _функцию логистического отклика_ или _сигмоид-функцию_. <br>
 
-<img width="574" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/e6030801-5c2f-4071-8ffd-483709520a7d> <br><br>
+<img width="574" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/dbebfba9-f46a-468c-a7ec-495187d7dbcd> <br><br>
 
 ### Функция потерь логистической регрессии
 
  Для функции потерь использовать $\Large MSE$, как [это делалось в линейной регрессии](https://github.com/dbadeev/ft_linear_regression/wiki#:~:text=%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F%20%D0%BF%D0%BE%D1%82%D0%B5%D1%80%D1%8C%20%D1%81%D1%80%D0%B5%D0%B4%D0%BD%D0%B5%D0%B9,Squared%20Errors) не получится, т.к. сигмоида - нелинейная функция и, если ее поместить в $\Large MSE$, то на выходе получится _невыпуклая (non-convex)_ функция с неоднозначным минимумом.
 
-<img width="574" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/0237d155-a44e-4bf5-b654-abc20468467e>
+<img width="574" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/6ff482a1-9f7b-41cf-ada3-91db54ecfe99>
 
 $\qquad\qquad\qquad\qquad\qquad$ _Сравнение выпуклой и невыпуклой функции_
 <br> <br> <br>
 
 Вместо $\Large MSE$ в качестве _функции потерь_ будет использоваться _функция логистической ошибки_, или _функция бинарной кросс-энтропии (log loss, binary cross-entropy loss)_. 
 
-<img width="574" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/f8fc1360-26fc-45a1-9117-a0b731ca6e30> <br> <br> <br>
+<img width="574" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/72f2fba2-9aef-4327-9135-68d86a0d2eb7> <br> <br> <br>
 
 Наша модель $\Large p(X)$ может выдавать значения из диапазона $\Large{[0,1]}$, фактическое же значение будет одно из  $\Large{(0,1)}$. 
 Т.е., если истинное значение для эксперимента известно как $\Large 1$, то ошибка по результату нашей модели вычисляется по синей ветви. И, чем ближе выдаваемая моделью вероятность к единице, тем меньше ошибка. 
@@ -134,7 +134,7 @@ $\qquad\qquad\qquad\qquad\qquad$ _Сравнение выпуклой и нев�
 
 Таким образом, функцию потерь $\Large J(w)$ можно записать так:
 
-<img width="320" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/a6aeb0ec-6b84-40ac-9572-a63ac307569e>
+<img width="320" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/200f9169-3c6f-4c0d-88a2-b7edaaa76a33>
 
 Или, одной строкой:
 
@@ -163,19 +163,19 @@ $\Large z(w)$ - линейная функция регрессора $\Large x$.
 
 $\Large x, y$ - константы. Поэтому <br><br> $\Large (y \cdot log(h) + (1-y) \cdot log(1-h))'_h = y \cdot (log(h))'_h + (1-y) \cdot (log(1-h))'_h \Longrightarrow$
 
-$\qquad\qquad\$ <img width="574" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/8b5680cc-2191-4fea-875e-1d96480f5540>
+$\qquad\qquad\$ <img width="574" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/b548b53e-4832-438e-89fd-8af58dc77594>
 
 $\Large \Longrightarrow \frac {y}{h} - \frac{1 - y}{1 - h} = \frac {y - h}{h \cdot (1 - h)}$
 
 
 
 2. Считаем второй сомножитель $\Large \frac{\partial h}{\partial z}$
-<img width="480" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/bcea7363-e3ae-45bc-904c-c402d8561abd>
+<img width="480" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/7eb5e4d9-c954-4b6b-ad05-0957ce71489d>
 
 
 $\qquad\qquad\ \Large {{((1+e^{-z})}^{-1})}'_{(1+e^{-z})} = - \frac {1}{(1+e^{-z})^2};$
 
-$\qquad\qquad\$ <img width="420" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/f6dbb999-5d27-4136-8adc-835163ab84be>
+$\qquad\qquad\$ <img width="420" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/61e4067c-f433-4a7b-a88d-23c4a5a1ade3>
 
 
 $\Large \Longrightarrow - \frac {1}{(1+e^{-z})^2} \cdot (- e^{-z}) = \frac {e^{-z}}{(1+e^{-z})^2} = \frac{1}{1+e^{-z}} \cdot \frac{e^{-z}}{1+e^{-z}} = \frac{1}{1+e^{-z}} \cdot \frac{(1+e^{-z})-1}{1+e^{-z}} =$ <br>
@@ -209,11 +209,11 @@ ___
 ### Статистический анализ данных
 Набор статистических характеристик свойств объектов подробно описан в [документации](https://github.com/dbadeev/dslr/blob/master/README.md#:~:text=%D0%A1%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D1%84%D0%B0%D0%B9%D0%BB%D1%8B%20%D0%B4%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D0%B8%20%D1%80%D0%B0%D1%81%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D1%8B%20%D0%B2%20%D0%BF%D0%B0%D0%BF%D0%BA%D0%B5%20docs/build/html/%0A%0A%D0%94%D0%BB%D1%8F%20%D0%BF%D1%80%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B0%20%D0%B4%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D0%B8%20%D0%B2%20%D0%B1%D1%80%D0%B0%D1%83%D0%B7%D0%B5%D1%80%D0%B5%20%D0%BD%D1%83%D0%B6%D0%BD%D0%BE%20%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C%20%D1%84%D0%B0%D0%B9%D0%BB%20docs/build/html/index.html). <br>
 Ниже - статистическая информация по некоторым свойствам объектов из файла _datasets/dataset-train.csv_ <br><br>
-<img width="574" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/c6be460a-b3ac-4d4a-b2ed-118d45d4f599> <br><br>
+<img width="574" alt="image" src=https://github.com/dbadeev/dslr/assets/50623941/f1d6c7bc-af40-44d5-80b3-9a5153bd03cb> <br><br>
 
 ### Визуализация - _Гистограмма_
 Результат работы программы _histogram.py_ - гистограмма распределений оценок по предметам на каждом факультете. <br><br>
-<img width="2526" alt="image" src="https://github.com/dbadeev/dslr/assets/50623941/1c6a1a99-9ef0-4219-9189-9429d6a3b3eb"> <br><br>
+<img width="2526" alt="image" src="https://github.com/dbadeev/dslr/assets/50623941/07456095-025b-4d73-b108-dcd862a0e8a4"> <br><br>
 Анализ гистограмм позволяет сделать вывод о гомогенном распределении оценок по предметам _Arithmancy_ и  _Care of Magical Creatures_. <br><br>
 Таким образом, в дальнейшем использовать эти предметы для построения модели не имеет смысла - из-за плохой отличимости по факультетам, данные по предметам малоинформативны. <br><br>
 
@@ -221,7 +221,7 @@ ___
 В программе _scatter_plot.py_ подсчитывается корреляция по оценкам учебных предметов у студентов и выбирается пара с максимальной похожестью. <br>
 Наибольшее сходство отображено на представленной Диаграмме Рассеяния (scatter plot).
 
-<img width="574" alt="image" src="https://github.com/dbadeev/dslr/assets/50623941/5ab8fd15-41af-4094-b01f-61138130e643"> <br>
+<img width="574" alt="image" src="https://github.com/dbadeev/dslr/assets/50623941/4a143b89-6a7e-4a3e-ad4a-014c889c9dbe"> <br>
 Т.е. отметки студентов по предметам _Astronomy_ и _Defence Against the Dark Arts_ оказались коллинеарны.<br><br>
 Для построения модели необходимы максимально независимые признаки (иначе значимость однородных признаков будет неоправданно завышаться), поэтому один из предметов в дальнейшем нужно исключить. <br><br>
 
@@ -229,7 +229,7 @@ ___
 В программе _pair_plot.py_ подсчитывается попарная корреляция по оценкам студентов между всеми учебными предметами и строятся графики. <br>
 Результат представлен на рисунке, где изображены все _Попарные Диаграммы Рассеяния (pair plot)_.
 
-<img width="1357" alt="image" src="https://github.com/dbadeev/dslr/assets/50623941/b185e363-f203-47b9-b769-4838ae116b01"> <br><br>
+<img width="1357" alt="image" src="https://github.com/dbadeev/dslr/assets/50623941/bf4af98c-a75a-41b1-a8b9-c3efcadc8c7a"> <br><br>
 По диаграммам видно, что предыдущие выводы подтверждаются - как по предметам _Arithmancy_ и  _Care of Magical Creatures_ (диагональные рисунки), так и по предметам _Astronomy_ и _Defence Against the Dark Arts_, диаграммы для которых явно выделяются среди остальных попарных диаграмм. <br><br>
 
 ### Построение модели
@@ -252,7 +252,7 @@ _Замечание_: Для больших данных используютс�
 Для _градиентного спуска_ использовался  _batch_ , количество эпох _epochs = 5000_. <br><br>
 При тренировки модели использовалась стратегия «один-против-всех»: в цикле для каждого из факультетов присваиваивалась $\Large 1$ для значений текущего класса и $\Large 0$ для всех остальных. Т.е. для каждого шага цикла получалась задача бинарной классификации.
 
-<img width="574" alt="image" src="https://github.com/dbadeev/dslr/assets/50623941/879654bb-3ccf-42ba-8634-5e92b01c61a5"> <br><br>
+<img width="574" alt="image" src="https://github.com/dbadeev/dslr/assets/50623941/2d6b9bbb-76b3-4d24-aaf5-27fed11f517d"> <br><br>
 
 Для каждой модели указаны промежутчные значения _Loss_ и _Accuracy_, а также приведены значения получившихся весов (параметров (коэффициентов) регрессии). <br>
 По окончании работы программы, значения весов записываются в файл _datasets/weights.csv_. Они будут использоваться на этапе предсказания по тестовым данным факультета на котором учится студент. 
@@ -263,11 +263,11 @@ _Замечание_: Для больших данных используютс�
 В переменную _predictions_ для текущего студента записываются поочередно вычисленные с помощью различных наборов весов предсказания по каждому факультету. <br>
 Затем среди четырех получившихся значений выбирается максимальное. Название столбца, в котором это значение нашлось и есть предсказанный моделью факультет для студента. <br>
 
-<img width="574" alt="image" src="https://github.com/dbadeev/dslr/assets/50623941/3c715f42-d04e-4b15-a343-8f882f6ca6c5"> <br>
+<img width="574" alt="image" src="https://github.com/dbadeev/dslr/assets/50623941/9c297ec0-9b48-41e4-84fb-a71c6b27458e"> <br>
 
 Полученные результаты сохраняются в файл _datasets/dataset_test.csv_ для дальнейшего анализа. <br><br>
 
 ### Оценка результата
 Результат оценки качества модели представлен ниже:
 
-<img width="320" alt="image" src="https://github.com/dbadeev/dslr/assets/50623941/568fa5e7-55ed-404d-b829-ced0d18989f9">
+<img width="320" alt="image" src="https://github.com/dbadeev/dslr/assets/50623941/efaf9b72-59b6-4645-8f5e-f644d1935c9e">
